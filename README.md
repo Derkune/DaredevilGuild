@@ -1,30 +1,15 @@
 # Daredevil Guild (Pioneer Mod)
 
-A standalone Lua mod for [Pioneer](https://pioneerspacesim.net/) adding **Daredevil Guild** timed speed-bet missions for pilots who fly strictly manual, no autopilot and no crew at the controls.
+A standalone Lua mod for [Pioneer](https://pioneerspacesim.net/) adding **Daredevil Guild** timed speed-bet missions for pilots who fly strictly manual, no autopilot and no crew at the controls. Created for version 20260907.
 
-This shit's vibecoded!!! Use, modify and distribute as you wish. 
+This shit's vibecoded!! Use, modify and distribute as you wish. 
 
-## Repository Layout
+### Installing into Pioneer
 
-- `mod/` — Shippable Pioneer mod folder (`modules/DaredevilGuild/logic.lua`, `modules/DaredevilGuild/DaredevilGuild.lua`, `lang/module-daredevilguild/en.json`).
-- `test_mod/` — Dev-only Pioneer integration test mod (`modules/DaredevilGuildTests/Runner.lua`), inert unless launched with `AutoTest=daredevil`.
-- `tests/` — offline Lua 5.2 static and unit tests (`pytest` + `lupa.lua52`).
-- `scripts/run_integration.py` — automated in-engine test runner driving real `pioneer.exe`.
-- `scripts/package_mod.py` — Validates `mod/` and builds `dist/DaredevilGuild.zip`.
-- `pyproject.toml` — `uv`-managed Python environment for tests and packaging.
+Use **either** the zip or the folder (not both at once):
 
-## Prerequisites
-
-- **Pioneer** (targeted at release `20260907` / Lua 5.2; default executable path `C:\Program Files\Pioneer\pioneer.exe`).
-- **[uv](https://docs.astral.sh/uv/)** (Python environment and task runner).
-
-First time (or after dependency changes), sync the Python environment from the `DaredevilGuild/` directory:
-
-```powershell
-uv sync
-```
-
-## Pioneer Data Directory
+- **Zip**: If this is on Github, the built zip is probably on the right side of the screen in the releases. Script in this repo create dist/DaredevilGuild.zip. Copy the zip into `<PioneerData>/mods/DaredevilGuild.zip`.
+- **Folder**: Copy `mod/` into `<PioneerData>/mods/DaredevilGuild/`.
 
 `<PioneerData>` is Pioneer's per-user data folder (mods, `config.ini`, saves, and logs). Possible locations:
 
@@ -46,12 +31,25 @@ Build the distributable archive at `dist/DaredevilGuild.zip` (with `modules/` an
 uv run python scripts/package_mod.py --zip
 ```
 
-### Installing into Pioneer
+## Repository Layout
 
-Use **either** the zip or the folder (not both at once):
+- `mod/` — Shippable Pioneer mod folder (`modules/DaredevilGuild/logic.lua`, `modules/DaredevilGuild/DaredevilGuild.lua`, `lang/module-daredevilguild/en.json`).
+- `test_mod/` — Dev-only Pioneer integration test mod (`modules/DaredevilGuildTests/Runner.lua`), inert unless launched with `AutoTest=daredevil`.
+- `tests/` — offline Lua 5.2 static and unit tests (`pytest` + `lupa.lua52`).
+- `scripts/run_integration.py` — automated in-engine test runner driving real `pioneer.exe`.
+- `scripts/package_mod.py` — Validates `mod/` and builds `dist/DaredevilGuild.zip`.
+- `pyproject.toml` — `uv`-managed Python environment for tests and packaging.
 
-- **Zip**: Copy `dist/DaredevilGuild.zip` into `<PioneerData>/mods/DaredevilGuild.zip`.
-- **Folder**: Copy `mod/` into `<PioneerData>/mods/DaredevilGuild/`.
+## Prerequisites
+
+- **Pioneer** (targeted at release `20260907` / Lua 5.2; default executable path `C:\Program Files\Pioneer\pioneer.exe`).
+- **[uv](https://docs.astral.sh/uv/)** (Python environment and task runner).
+
+First time (or after dependency changes), sync the Python environment from the `DaredevilGuild/` directory:
+
+```powershell
+uv sync
+```
 
 ## Running the Tests
 
@@ -64,11 +62,14 @@ uv run pytest
 ```
 
 Runs in under a second with no game window using `lupa.lua52` (matching Pioneer's bundled Lua 5.2):
+
 - Compiles all `.lua` files under `mod/` with Lua 5.2 `load()` to catch syntax errors or Lua 5.3/5.4-only syntax.
 - Validates `mod/lang/module-daredevilguild/en.json` JSON syntax, token coverage, flavor sequences, and interpolation placeholders.
 - Unit-tests `logic.lua` (trip classification, hyperdrive gating, time-limit & empty-fuel fallback, loaded hyperspace scaling, stake rounding, anti-cheat rules, payouts, and serialization).
 
 ### Tier 2 — Automated In-Engine Integration Tests
+
+Temporarily modifies your real game config and data!!! Use with caution!
 
 ```powershell
 uv run python scripts/run_integration.py
@@ -82,6 +83,7 @@ uv run python scripts/run_integration.py
 ```
 
 What the runner does:
+
 1. Snapshots your `<PioneerData>/config.ini` and stashes any existing `DaredevilGuild` folder/zip in `mods/`.
 2. Deploys `mod/` and `test_mod/` and launches `pioneer.exe` in a small muted window (`-startat=0,0,0,0,18 StartFullscreen=0 ScrWidth=640 ScrHeight=480 DisableSound=1 AutoTest=daredevil`).
 3. Exercises real engine bindings inside `Runner.lua` (module load, localization, BBS adverts, hyperdrive gating, autopilot refusal, stake deduction, mid-run `EquipSet:Install(misc.autopilot)`, crew/AI detection, `2x` win payout, timeout forfeiture, savegame smoke check, and loaded Coronatrix interstellar timing).
