@@ -24,6 +24,14 @@ First time (or after dependency changes), sync the Python environment from the `
 uv sync
 ```
 
+## Pioneer Data Directory
+
+`<PioneerData>` is Pioneer's per-user data folder (mods, `config.ini`, saves, and logs). Possible locations:
+
+- **Windows**: `%USERPROFILE%\Documents\Pioneer`
+- **macOS**: `~/Library/Application Support/Pioneer`
+- **Linux**: `~/.local/share/pioneer`, or `$XDG_DATA_HOME/pioneer` when `XDG_DATA_HOME` is set. If `~/.pioneer` already exists, Pioneer uses that legacy folder instead.
+
 ## Building & Installing the Mod
 
 Verify that `mod/` is a clean, valid Pioneer mod folder:
@@ -42,8 +50,8 @@ uv run python scripts/package_mod.py --zip
 
 Use **either** the zip or the folder (not both at once):
 
-- **Zip**: Copy `dist/DaredevilGuild.zip` into `%USERPROFILE%\Documents\Pioneer\mods\DaredevilGuild.zip`.
-- **Folder**: Copy `mod/` into `%USERPROFILE%\Documents\Pioneer\mods\DaredevilGuild\`.
+- **Zip**: Copy `dist/DaredevilGuild.zip` into `<PioneerData>/mods/DaredevilGuild.zip`.
+- **Folder**: Copy `mod/` into `<PioneerData>/mods/DaredevilGuild/`.
 
 ## Running the Tests
 
@@ -74,7 +82,7 @@ uv run python scripts/run_integration.py
 ```
 
 What the runner does:
-1. Snapshots your `%USERPROFILE%\Documents\Pioneer\config.ini` and stashes any existing `DaredevilGuild` folder/zip in `mods/`.
+1. Snapshots your `<PioneerData>/config.ini` and stashes any existing `DaredevilGuild` folder/zip in `mods/`.
 2. Deploys `mod/` and `test_mod/` and launches `pioneer.exe` in a small muted window (`-startat=0,0,0,0,18 StartFullscreen=0 ScrWidth=640 ScrHeight=480 DisableSound=1 AutoTest=daredevil`).
 3. Exercises real engine bindings inside `Runner.lua` (module load, localization, BBS adverts, hyperdrive gating, autopilot refusal, stake deduction, mid-run `EquipSet:Install(misc.autopilot)`, crew/AI detection, `2x` win payout, timeout forfeiture, savegame smoke check, and loaded Coronatrix interstellar timing).
 4. Parses `autotest_report.json` and scans `output.txt` for Lua, ModLoader, or `[NO_JSON]` errors.
