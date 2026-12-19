@@ -105,7 +105,7 @@
   },
   "INTRO_1": {
     "description": "",
-    "message": "Name's {name}. I've not bought a starship to fly by pushing buttons. The bet: {tier} to {starport} in {system} with {time} on the clock. No autopilot, no crew at the stick. Stake now, double it if your hands are honest."
+    "message": "Name's {name}. I've not bought a starship to fly by pushing buttons. Try completing a {tier} to {starport} in {system} with {time} on the clock, and win or lose a sum. No autopilot, no crew at the stick. Stake now, double it if your hands are honest."
   },
   "INTRO_2": {
     "description": "",
@@ -113,11 +113,11 @@
   },
   "INTRO_3": {
     "description": "",
-    "message": "I'm {name}. The bet: {tier} to {starport} in {system}, and you've got {time}. Fly it with your own hands. Get there in time and I pay you back double your stake."
+    "message": "I'm {name}. Show me you can do a {tier} to {starport} in {system}, and you've got {time}. Fly it with your own hands. Get there in time and I pay you back double your stake."
   },
   "INTRO_4": {
     "description": "",
-    "message": "I'm {name}, and I'm tired of pilots who let a computer do the flying. The bet: {tier} to {starport} ({system}). You've got {time}. If an autopilot touches your thrusters even once, I keep the money."
+    "message": "I'm {name}, and I'm tired of pilots who let a computer do the flying. Try doing a {tier} to {starport} ({system}). You've got {time}. If an autopilot touches your thrusters even once, I keep the money."
   },
   "RULES_1": {
     "description": "",
