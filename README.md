@@ -17,7 +17,7 @@ This shit's vibecoded!! Use, modify and distribute as you wish.
 
 Use **either** the zip or the folder (not both at once):
 
-- **Zip**: If this is on Github, the built zip is probably on the right side of the screen in the releases. Script in this repo create dist/DaredevilGuild.zip. Copy the zip into `<PioneerData>/mods/DaredevilGuild.zip`.
+- **Zip**: If this is on Github, the built zip is probably on the right side of the screen in the releases. Script in this repo creates dist/DaredevilGuild.zip. Copy the zip into `<PioneerData>/mods/DaredevilGuild.zip`.
 - **Folder**: Copy the shippable `DaredevilGuild/` folder (the one with `modules/` and `lang/`) into `<PioneerData>/mods/`.
 
 `<PioneerData>` is Pioneer's per-user data folder (mods, `config.ini`, saves, and logs). Possible locations:
