@@ -5,7 +5,7 @@
   },
   "SPACEPORT": {
     "description": "",
-    "message": "Finish line:"
+    "message": "Destination:"
   },
   "SYSTEM": {
     "description": "",
@@ -13,7 +13,7 @@
   },
   "DEADLINE": {
     "description": "",
-    "message": "Clock runs out:"
+    "message": "Deadline:"
   },
   "DISTANCE": {
     "description": "",
@@ -21,7 +21,7 @@
   },
   "TIER": {
     "description": "",
-    "message": "Kind of run:"
+    "message": "Difficulty:"
   },
   "STAKE": {
     "description": "",
@@ -29,39 +29,39 @@
   },
   "PAYOUT": {
     "description": "",
-    "message": "Winner's purse:"
+    "message": "Payout:"
   },
   "RULES_LABEL": {
     "description": "",
-    "message": "House rules:"
+    "message": "Rules of the bet:"
   },
   "TIER_MOON_SYSTEM": {
     "description": "",
-    "message": "a moon-system sprint"
+    "message": "local sprint"
   },
   "TIER_INTERPLANETARY": {
     "description": "",
-    "message": "an interplanetary dash"
+    "message": "race between planets"
   },
   "TIER_INTERSTELLAR": {
     "description": "",
-    "message": "an interstellar dare"
+    "message": "race between stars"
   },
   "RULES_SHORT": {
     "description": "Mission details panel",
-    "message": "Hands on the stick. No dashboard nanny. No hired help flying for you. Beat the clock or kiss the cash goodbye."
+    "message": "Prove your skill. Reach the destinaton without autopilot or asking for help. Are you human? Or just a button pusher? Get there faster than me and I pay you back twice as much. Get there slower, and, well, you didn't deserve this money in the first place."
   },
   "STAKE_OPTION": {
     "description": "ChatForm stake button",
-    "message": "Throw {cash} on the table (win {payout})"
+    "message": "My skills are worth {cash} (win {payout})"
   },
   "REPEAT_PITCH": {
     "description": "",
-    "message": "Say that again. I like the sound of it."
+    "message": "Repeat the rules of the bet."
   },
   "TELL_ME_THE_RULES": {
     "description": "",
-    "message": "Spell out the house rules."
+    "message": "Show me the rules of the bet."
   },
   "FLAVOUR_0_ADTITLE": {
     "description": "",
@@ -69,47 +69,47 @@
   },
   "FLAVOUR_1_ADTITLE": {
     "description": "",
-    "message": "Hands Off the Stick"
+    "message": "Use your own hands"
   },
   "FLAVOUR_2_ADTITLE": {
     "description": "",
-    "message": "No Nannies Allowed"
+    "message": "I bet you're just a button pusher!"
   },
   "FLAVOUR_3_ADTITLE": {
     "description": "",
-    "message": "Bet Your Nerve"
+    "message": "Are you a pilot or a fussy?"
   },
   "FLAVOUR_4_ADTITLE": {
     "description": "",
-    "message": "Manual or Nothing"
+    "message": "Flying as it was always intended"
   },
   "FLAVOUR_0_ADTEXT": {
     "description": "",
-    "message": "Guild night. {starport} in {time}, no autopilot. Stakes from {cash}. Champagne if you make it."
+    "message": "The Daredevil Guild. {starport} in {time}, no autopilot. Win {cash}. If you can fly, that is."
   },
   "FLAVOUR_1_ADTEXT": {
     "description": "",
-    "message": "Rip the nanny-box out and race me to {starport}. You've got {time}. Purse starts at {cash}."
+    "message": "Throw that stupid autopilot and race to {starport}. You've got {time}. Intelligent pilots get {cash}."
   },
   "FLAVOUR_2_ADTEXT": {
     "description": "",
-    "message": "Hedonists only. Beat the clock to {starport} ({time}) without a tin-can babysitter. From {cash}."
+    "message": "Real humans only. Get to {starport} ({time}) without a clanker. Get {cash} if you're not stupid."
   },
   "FLAVOUR_3_ADTEXT": {
     "description": "",
-    "message": "The Guild wants blood and thrusters. {starport}, {time}, no autopilot. Buy-in from {cash}."
+    "message": "The Daredevil Guild wants some show. {starport}, {time}, no autopilot. Buy-in from {cash}."
   },
   "FLAVOUR_4_ADTEXT": {
     "description": "",
-    "message": "If your ship still has a dashboard nanny, keep walking. Otherwise: {starport} in {time}, from {cash}."
+    "message": "If still fly by pushing buttons on the autopilot, keep walking. Otherwise: {starport} in {time}, from {cash}."
   },
   "INTRO_1": {
     "description": "",
-    "message": "Name's {name}. I drink too well and I fly too fast. {tier} to {starport} in {system} — {time} on the clock. No autopilot, no crew at the stick. Stake now, double it if your hands are honest."
+    "message": "Name's {name}. I've not bought a starship to fly by pushing buttons. {tier} to {starport} in {system} with {time} on the clock. No autopilot, no crew at the stick. Stake now, double it if your hands are honest."
   },
   "INTRO_2": {
     "description": "",
-    "message": "{name} of the Guild. We hate nannies and we love a sweating palm. Get me to {starport}, {system}, in {time}. That's {tier}. Put money down and I'll match it when you dock pretty."
+    "message": "{name} of the Daredevil Guild. We hate clankers and we love a sweating palm. Get me to {starport}, {system}, in {time}. That's {tier}. Put money down and I'll pay up double it when you get in time."
   },
   "INTRO_3": {
     "description": "",
