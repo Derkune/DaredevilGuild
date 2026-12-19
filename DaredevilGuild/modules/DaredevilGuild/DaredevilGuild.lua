@@ -1,6 +1,3 @@
--- Copyright © 2026 Daredevil Guild mod
--- Licensed under the terms of the GPL v3. See licenses/GPL-3.txt
-
 local Engine = require 'Engine'
 local Lang = require 'Lang'
 local Game = require 'Game'

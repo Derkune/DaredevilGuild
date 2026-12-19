@@ -1,6 +1,3 @@
--- Copyright © 2026 Daredevil Guild mod
--- Licensed under the terms of the GPL v3. See licenses/GPL-3.txt
---
 -- Pure Lua 5.2 rules for the Daredevil Guild. No Pioneer side effects on
 -- import; glue in DaredevilGuild.lua injects engine objects.
 

@@ -1,4 +1,3 @@
--- Copyright © 2026 Daredevil Guild mod
 -- Dev-only in-engine tests. Inert unless AutoTest=daredevil.
 
 local Engine = require 'Engine'
