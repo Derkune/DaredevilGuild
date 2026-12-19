@@ -6,7 +6,7 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-MOD = ROOT / "mod"
+MOD = ROOT / "DaredevilGuild"
 DIST = ROOT / "dist"
 ZIP_PATH = DIST / "DaredevilGuild.zip"
 
@@ -35,7 +35,7 @@ def verify() -> None:
             continue
         unexpected.append(rel)
     if unexpected:
-        raise SystemExit("mod/ contains unexpected files:\n" + "\n".join(unexpected))
+        raise SystemExit("DaredevilGuild/ contains unexpected files:\n" + "\n".join(unexpected))
 
 
 def build_zip() -> None:

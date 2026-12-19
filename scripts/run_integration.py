@@ -9,7 +9,7 @@ import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-MOD_SRC = ROOT / "mod"
+MOD_SRC = ROOT / "DaredevilGuild"
 TEST_SRC = ROOT / "test_mod"
 PIONEER_EXE = Path(os.environ.get("PIONEER_EXE", r"C:\Program Files\Pioneer\pioneer.exe"))
 USER_DIR = Path.home() / "Documents" / "Pioneer"

@@ -3,7 +3,7 @@ from pathlib import Path
 from lupa import lua52
 
 ROOT = Path(__file__).resolve().parents[1]
-MOD_ROOT = ROOT / "mod"
+MOD_ROOT = ROOT / "DaredevilGuild"
 LOGIC_PATH = MOD_ROOT / "modules" / "DaredevilGuild" / "logic.lua"
 LANG_PATH = MOD_ROOT / "lang" / "module-daredevilguild" / "en.json"
 
