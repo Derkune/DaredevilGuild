@@ -1,0 +1,226 @@
+{
+  "MISSION_TYPE": {
+    "description": "Mission list type name",
+    "message": "Daredevil Guild"
+  },
+  "SPACEPORT": {
+    "description": "",
+    "message": "Finish line:"
+  },
+  "SYSTEM": {
+    "description": "",
+    "message": "System:"
+  },
+  "DEADLINE": {
+    "description": "",
+    "message": "Clock runs out:"
+  },
+  "DISTANCE": {
+    "description": "",
+    "message": "Distance:"
+  },
+  "TIER": {
+    "description": "",
+    "message": "Kind of run:"
+  },
+  "STAKE": {
+    "description": "",
+    "message": "Your stake:"
+  },
+  "PAYOUT": {
+    "description": "",
+    "message": "Winner's purse:"
+  },
+  "RULES_LABEL": {
+    "description": "",
+    "message": "House rules:"
+  },
+  "TIER_MOON_SYSTEM": {
+    "description": "",
+    "message": "a moon-system sprint"
+  },
+  "TIER_INTERPLANETARY": {
+    "description": "",
+    "message": "an interplanetary dash"
+  },
+  "TIER_INTERSTELLAR": {
+    "description": "",
+    "message": "an interstellar dare"
+  },
+  "RULES_SHORT": {
+    "description": "Mission details panel",
+    "message": "Hands on the stick. No dashboard nanny. No hired help flying for you. Beat the clock or kiss the cash goodbye."
+  },
+  "STAKE_OPTION": {
+    "description": "ChatForm stake button",
+    "message": "Throw {cash} on the table (win {payout})"
+  },
+  "REPEAT_PITCH": {
+    "description": "",
+    "message": "Say that again. I like the sound of it."
+  },
+  "TELL_ME_THE_RULES": {
+    "description": "",
+    "message": "Spell out the house rules."
+  },
+  "FLAVOUR_0_ADTITLE": {
+    "description": "",
+    "message": "Daredevil Guild"
+  },
+  "FLAVOUR_1_ADTITLE": {
+    "description": "",
+    "message": "Hands Off the Stick"
+  },
+  "FLAVOUR_2_ADTITLE": {
+    "description": "",
+    "message": "No Nannies Allowed"
+  },
+  "FLAVOUR_3_ADTITLE": {
+    "description": "",
+    "message": "Bet Your Nerve"
+  },
+  "FLAVOUR_4_ADTITLE": {
+    "description": "",
+    "message": "Manual or Nothing"
+  },
+  "FLAVOUR_0_ADTEXT": {
+    "description": "",
+    "message": "Guild night. {starport} in {time}, no autopilot. Stakes from {cash}. Champagne if you make it."
+  },
+  "FLAVOUR_1_ADTEXT": {
+    "description": "",
+    "message": "Rip the nanny-box out and race me to {starport}. You've got {time}. Purse starts at {cash}."
+  },
+  "FLAVOUR_2_ADTEXT": {
+    "description": "",
+    "message": "Hedonists only. Beat the clock to {starport} ({time}) without a tin-can babysitter. From {cash}."
+  },
+  "FLAVOUR_3_ADTEXT": {
+    "description": "",
+    "message": "The Guild wants blood and thrusters. {starport}, {time}, no autopilot. Buy-in from {cash}."
+  },
+  "FLAVOUR_4_ADTEXT": {
+    "description": "",
+    "message": "If your ship still has a dashboard nanny, keep walking. Otherwise: {starport} in {time}, from {cash}."
+  },
+  "INTRO_1": {
+    "description": "",
+    "message": "Name's {name}. I drink too well and I fly too fast. {tier} to {starport} in {system} — {time} on the clock. No autopilot, no crew at the stick. Stake now, double it if your hands are honest."
+  },
+  "INTRO_2": {
+    "description": "",
+    "message": "{name} of the Guild. We hate nannies and we love a sweating palm. Get me to {starport}, {system}, in {time}. That's {tier}. Put money down and I'll match it when you dock pretty."
+  },
+  "INTRO_3": {
+    "description": "",
+    "message": "Pull up a stool. I'm {name}. The bet is {tier}: {starport} in {system} before {time} burns out. Hands on the stick. The Guild pays even money — you get your stake back plus the same again."
+  },
+  "INTRO_4": {
+    "description": "",
+    "message": "Darling, I'm {name}, and boredom is a crime. {tier} to {starport} ({system}). You've got {time}. If a computer so much as twitches your thrusters, the champagne stays on my table."
+  },
+  "RULES_1": {
+    "description": "",
+    "message": "House rules, sweet thing. Rip out the autopilot before you even sit down. Don't bolt it back in. Don't let a hired smile fly the ship. Dock at {starport} before the clock dies and I pay you twice the stake. Late, cheated, or nannied: I keep every credit."
+  },
+  "RULES_2": {
+    "description": "",
+    "message": "Listen close. No dashboard nanny at accept, none until you kiss the pad. Crew docking you is still cheating — that's hiding behind the hired help. Beat {time} to {starport} and we split the thrill fifty-fifty: your money back, and as much again in profit."
+  },
+  "RULES_3": {
+    "description": "",
+    "message": "The Guild's religion is simple. Manual flying. If you install a babysitter, if you order a crewmate to the stick, or if the clock eats you, the stake is mine. Make {starport} honest and I throw the same pile back with a kiss."
+  },
+  "REFUSE_AUTOPILOT_1": {
+    "description": "",
+    "message": "That tin-can babysitter is still purring in your computer bay. Sell it. Scrap it. Dance on it. Then come back and we'll talk about real flying."
+  },
+  "REFUSE_AUTOPILOT_2": {
+    "description": "",
+    "message": "You brought a dashboard nanny to a daredevil table? Precious. Rip that autopilot out at the market and I might take your money."
+  },
+  "REFUSE_AUTOPILOT_3": {
+    "description": "",
+    "message": "The Guild can smell an autopilot from the airlock. Uninstall it. Until then, you're furniture."
+  },
+  "REFUSE_DRIVE_1": {
+    "description": "",
+    "message": "This one's an interstellar dare, darling, and your ship has no jump drive. I'm reckless, not a magician."
+  },
+  "REFUSE_DRIVE_2": {
+    "description": "",
+    "message": "No hyperdrive, no star-to-star bet. Fit a drive or pick a local sprint like the rest of the tourists."
+  },
+  "REFUSE_BROKE_1": {
+    "description": "",
+    "message": "You want that stake and your pockets are singing hymns of poverty. Come back when the credits jingle."
+  },
+  "REFUSE_BROKE_2": {
+    "description": "",
+    "message": "Charming bluff, but the Guild counts coins. You can't cover that bet."
+  },
+  "ACCEPT_1": {
+    "description": "",
+    "message": "Oh I like you. Stake's on the table. Clock's live. Don't you dare grow a nanny on the way."
+  },
+  "ACCEPT_2": {
+    "description": "",
+    "message": "Money taken, heart rate up. Fly dirty, fly honest, and I'll see you at the pad with a bottle."
+  },
+  "ACCEPT_3": {
+    "description": "",
+    "message": "Done. Your credits are mine until you dock pretty. Make me proud or make me rich."
+  },
+  "WIN_1": {
+    "description": "",
+    "message": "You beautiful maniac. Hands still shaking? Here's your stake back and as much again. Drink. Brag. Do it louder."
+  },
+  "WIN_2": {
+    "description": "",
+    "message": "On time, no nanny, no hired stick. The Guild pays even money — take your {payout} and try not to smile too wide."
+  },
+  "WIN_3": {
+    "description": "",
+    "message": "I felt that burn from here. Purse is yours: {payout}. Tonight we are immortal, tomorrow we are broke. Perfect."
+  },
+  "WIN_4": {
+    "description": "",
+    "message": "Docked like a love letter. Here's {payout}. Don't install a babysitter now and spoil the aftertaste."
+  },
+  "TIMEOUT_1": {
+    "description": "",
+    "message": "The clock ate you. The Guild keeps the stake. Next time fly like you mean the hangover."
+  },
+  "TIMEOUT_2": {
+    "description": "",
+    "message": "Late. Boring. Your credits stay in my jacket. The stars don't wait, darling."
+  },
+  "TIMEOUT_3": {
+    "description": "",
+    "message": "Time's up and so is my patience. Stake's forfeit. Try a slower hobby — knitting, perhaps."
+  },
+  "CHEAT_AUTOPILOT_1": {
+    "description": "",
+    "message": "You bolted a dashboard nanny back in? Disgusting. Bet's dead. I keep the money. Get out of my air."
+  },
+  "CHEAT_AUTOPILOT_2": {
+    "description": "",
+    "message": "The Guild just watched you install a tin-can babysitter. That's not flying, that's surrender. Stake's mine."
+  },
+  "CHEAT_AUTOPILOT_3": {
+    "description": "",
+    "message": "Autopilot. Mid-run. You absolute coward. The credits stay. Don't wave."
+  },
+  "CHEAT_CREW_1": {
+    "description": "",
+    "message": "Hiding behind the hired help? Letting a crewmate fly is still autopilot with a pulse. Bet's void. I keep the stake."
+  },
+  "CHEAT_CREW_2": {
+    "description": "",
+    "message": "Someone else is on your stick. The Guild doesn't care if they get wages. Cheat. Forfeit. Goodbye."
+  },
+  "CHEAT_CREW_3": {
+    "description": "",
+    "message": "Crew-pilot, computer-pilot — same sin, prettier uniform. The money stays here. Fly it yourself next time."
+  }
+}
