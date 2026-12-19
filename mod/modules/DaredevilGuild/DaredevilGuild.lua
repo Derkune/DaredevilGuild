@@ -12,6 +12,7 @@ local Format = require 'Format'
 local Serializer = require 'Serializer'
 local Character = require 'Character'
 local PlayerState = require 'PlayerState'
+local ShipDef = require 'ShipDef'
 local Timer = require 'Timer'
 local MissionUtils = require 'modules.MissionUtils'
 local Logic = require 'modules.DaredevilGuild.logic'
@@ -81,13 +82,47 @@ local function playerDuration(dist)
 	return nil
 end
 
+local function potentialExtraFuelMass(player, engine)
+	local extra = 0
+	if engine then
+		local maxFuel = engine.GetMaxFuel and engine:GetMaxFuel() or engine.fuel_resv_size or 0
+		local stored = engine.storedFuel or 0
+		if maxFuel > stored then
+			extra = extra + (maxFuel - stored)
+		end
+	end
+	local def = player and player.shipId and ShipDef[player.shipId]
+	local fuelTankMass = def and def.fuelTankMass or 0
+	local fuelLeft = player and player.fuelMassLeft or 0
+	if fuelTankMass > fuelLeft then
+		extra = extra + (fuelTankMass - fuelLeft)
+	end
+	local freeCargo = 0
+	if player and player.GetComponent then
+		local ok, cargoMgr = pcall(player.GetComponent, player, "CargoManager")
+		if ok and cargoMgr and cargoMgr.GetFreeSpace then
+			local spaceOk, space = pcall(cargoMgr.GetFreeSpace, cargoMgr)
+			if spaceOk and type(space) == "number" and space > 0 then
+				freeCargo = space
+			end
+		end
+	end
+	if freeCargo > 0 then
+		local fuelCap = fuelTankMass > 0 and fuelTankMass or freeCargo
+		extra = extra + math.min(freeCargo, fuelCap)
+	end
+	return extra
+end
+
 local function hyperDuration(distLy)
 	local player = Game.player
 	local engine = player and player.GetInstalledHyperdrive and player:GetInstalledHyperdrive()
 	if engine and engine.GetDuration then
 		local ok, t = pcall(engine.GetDuration, engine, player, distLy)
 		if ok and Logic.isFinitePositive(t) then
-			return t
+			local currentMass = (player.staticMass or 0) + (player.fuelMassLeft or 0)
+			local extraMass = potentialExtraFuelMass(player, engine)
+			return Logic.loadedHyperDuration(t, currentMass, extraMass)
 		end
 	end
 	return distLy * 1.75 * MissionUtils.Days
@@ -95,11 +130,7 @@ end
 
 local function arrivalDistance(destPath)
 	local sbody = destPath and destPath.GetSystemBody and destPath:GetSystemBody()
-	local primary = Logic.getPrimaryPlanet(sbody)
-	if primary and primary.periapsis and primary.apoapsis then
-		return (primary.periapsis + primary.apoapsis) / 2
-	end
-	return Logic.AU
+	return Logic.computeArrivalDistance(sbody)
 end
 
 local function findLocalStations(station)

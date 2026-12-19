@@ -35,7 +35,7 @@ def test_hyperdrive_gating():
     lua, logic = load_logic()
     assert logic.interstellarSearchRange(0) == 0
     assert logic.interstellarSearchRange(-4) == 0
-    assert logic.interstellarSearchRange(8) == 8
+    assert abs(logic.interstellarSearchRange(10) - 8.5) < 1e-6
     assert logic.interstellarSearchRange(40) == 30
     player = mock_player(lua, maxHyperspaceRange=0)
     ad = lua.table(tier="interstellar")
@@ -71,8 +71,32 @@ def test_interstellar_duration_uses_hyper_and_arrival():
     lua, logic = load_logic()
     duration_fn = lua.eval("function(dist) return 1200 end")
     t = logic.computeInterstellarDuration(86400, logic.AU, duration_fn, False, True)
-    assert t >= 86400
+    assert t >= 86400 + logic.HYPERSPACE_OVERHEAD
     assert t % 60 == 0
+
+
+def test_loaded_hyper_duration_covers_extra_fuel_cargo():
+    lua, logic = load_logic()
+    base = 82.1 * 3600
+    # Empty Coronatrix (52t) loaded with +16t hydrogen cargo -> 68t
+    actual_loaded = base * ((68.0 / 52.0) ** 1.2)
+    budgeted = logic.loadedHyperDuration(base, 52.0, 16.0)
+    assert budgeted > actual_loaded
+    # Even with zero extra mass, minimum safety factor applies
+    min_budget = logic.loadedHyperDuration(base, 52.0, 0.0)
+    assert min_budget >= base * logic.HYPER_DURATION_MIN_FACTOR
+
+
+def test_arrival_distance_includes_apoapsis_moon_and_exit_radius():
+    lua, logic = load_logic()
+    star = lua.table(superType="STAR", type="STAR_G", mass=1.989e30, radius=6.96e8)
+    planet = lua.table(parent=star, apoapsis=1.2 * logic.AU, semiMajorAxis=1.0 * logic.AU, nearestJumpable=star)
+    moon = lua.table(parent=planet, apoapsis=4e8, semiMajorAxis=3.8e8, nearestJumpable=star)
+    station = lua.table(parent=moon, apoapsis=0, semiMajorAxis=0, nearestJumpable=star)
+    dist = logic.computeArrivalDistance(station)
+    exit_dist = logic.hyperspaceExitDistance(star.mass, star.radius)
+    assert abs(dist - (1.2 * logic.AU + 4e8 + exit_dist)) < 1e3
+    assert exit_dist > 0.1 * logic.AU
 
 
 def test_stake_multipliers_and_rounding():

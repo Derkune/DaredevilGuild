@@ -262,6 +262,45 @@ local function runSuite()
 		assertTrue(packedOk, "could not snapshot state")
 		assertTrue(packed.missions[1].stake, "serialized mission missing stake")
 		Game.DeleteSave("autotest_ddg")
+		Guild.failMission(Guild.getMissions()[1], "timeout")
+	end)
+
+	check("coronatrix_interstellar_gliese299", function()
+		local MissionUtils = require 'modules.MissionUtils'
+		local Commodities = require 'Commodities'
+		player:SetShipType("coronatrix")
+		player:SetFuelPercent(100)
+		local equipSet = player:GetComponent("EquipSet")
+		local driveProto = Equipment.Get("hyperspace.hyperdrive_2")
+		local drive = driveProto:Instance()
+		local slot = equipSet:GetFreeSlotForEquip(drive)
+		assertTrue(slot, "no hyperdrive slot on coronatrix")
+		assertTrue(equipSet:Install(drive, slot), "failed to install hyperdrive_2")
+		drive:SetFuel(player, drive:GetMaxFuel())
+		local thrusterProto = Equipment.Get("thruster.default_s1")
+		local tInst = thrusterProto:Instance()
+		local tSlot = equipSet:GetFreeSlotForEquip(tInst)
+		if tSlot then
+			equipSet:Install(tInst, tSlot)
+		end
+
+		-- Generate an interstellar advert while cargo is empty (typical at dock)
+		local ad = Guild.makeAdvert(station, "interstellar")
+		assertTrue(ad, "expected interstellar advert with hyperdrive_2")
+		assertTrue(ad.tier == "interstellar", "expected interstellar tier")
+
+		-- Now simulate player filling cargo with 16t hydrogen before jumping
+		local cargoMgr = player:GetComponent("CargoManager")
+		cargoMgr:AddCommodity(Commodities.hydrogen, 16)
+		local distLy = ad.location:DistanceTo(Game.system)
+		local hdLoaded = drive:GetDuration(player, distLy)
+		local arrDist = Logic.computeArrivalDistance(ad.location:GetSystemBody())
+		local arrLoaded = player:GetDurationForDistance(arrDist)
+		assertTrue(ad.duration > hdLoaded + arrLoaded * 1.4,
+			string.format("interstellar deadline too tight when loaded: dur=%.1fh hdLoaded=%.1fh arrLoaded=%.1fh",
+				ad.duration / 3600, hdLoaded / 3600, arrLoaded / 3600))
+		assertTrue(distLy <= player.maxHyperspaceRange,
+			string.format("destination %.2f ly exceeds loaded maxRange %.2f ly", distLy, player.maxHyperspaceRange))
 	end)
 
 	quit()

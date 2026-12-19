@@ -11,10 +11,19 @@ Logic.AU = 149598000000
 Logic.MIN_LOCAL_DIST = 1000
 Logic.MAX_LOCAL_DIST = 20 * Logic.AU
 Logic.MAX_INTERSTELLAR_LY = 30
+Logic.INTERSTELLAR_RANGE_MARGIN = 0.85
 Logic.MIN_DURATION = 25 * 60
 Logic.LAUNCH_OVERHEAD = 15 * 60
 Logic.SURFACE_OVERHEAD = 15 * 60
+Logic.HYPERSPACE_OVERHEAD = 2 * 3600
 Logic.MANUAL_FACTOR = 1.55
+Logic.INTERSTELLAR_MANUAL_FACTOR = 1.75
+Logic.HYPER_MASS_EXP = 1.2
+Logic.HYPER_DURATION_MIN_FACTOR = 1.15
+Logic.HYPER_DURATION_SAFETY = 1.05
+Logic.G = 6.67428e-11
+Logic.HYPER_EXIT_VEL = 100e3
+Logic.HYPER_EXIT_MAX_RAND = 1.2
 Logic.STAKE_ROUND = 10
 Logic.STAKE_FLOOR = 10
 Logic.MISSION_TYPE = "DaredevilGuild"
@@ -103,8 +112,9 @@ function Logic.interstellarSearchRange(maxHyperspaceRange)
 	if type(maxHyperspaceRange) ~= "number" or maxHyperspaceRange <= 0 then
 		return 0
 	end
-	if maxHyperspaceRange < Logic.MAX_INTERSTELLAR_LY then
-		return maxHyperspaceRange
+	local safe = maxHyperspaceRange * Logic.INTERSTELLAR_RANGE_MARGIN
+	if safe < Logic.MAX_INTERSTELLAR_LY then
+		return safe
 	end
 	return Logic.MAX_INTERSTELLAR_LY
 end
@@ -172,13 +182,71 @@ function Logic.computeInSystemDuration(dist, durationForDistance, originSurface,
 	return Logic.roundToMinute(t)
 end
 
+function Logic.hyperspaceExitDistance(starMass, starRadius)
+	local minDist = (starRadius or 0) * 1.1
+	local maxDist = math.max(minDist, 100 * Logic.AU)
+	local dist = Logic.G * (starMass or 0) / (Logic.HYPER_EXIT_VEL * Logic.HYPER_EXIT_VEL)
+	return Logic.clamp(dist, minDist, maxDist) * Logic.HYPER_EXIT_MAX_RAND
+end
+
+function Logic.computeArrivalDistance(sbody)
+	if not sbody then
+		return Logic.AU
+	end
+	local jumpStar = sbody.nearestJumpable
+	local total = 0
+	local body = sbody
+	local steps = 0
+	while body and steps < 16 do
+		steps = steps + 1
+		if jumpStar and body == jumpStar then
+			break
+		end
+		if not jumpStar and body.superType == "STAR" and not body.parent then
+			jumpStar = body
+			break
+		end
+		local ap = type(body.apoapsis) == "number" and body.apoapsis or 0
+		local sma = type(body.semiMajorAxis) == "number" and body.semiMajorAxis or 0
+		local hop = math.max(ap, sma)
+		if hop > 0 then
+			total = total + hop
+		end
+		if not jumpStar and body.superType == "STAR" then
+			jumpStar = body
+			break
+		end
+		body = body.parent
+	end
+	if jumpStar then
+		total = total + Logic.hyperspaceExitDistance(jumpStar.mass, jumpStar.radius)
+	end
+	if total <= 0 then
+		return Logic.AU
+	end
+	return total
+end
+
+function Logic.loadedHyperDuration(baseHyperDuration, currentMass, extraMass)
+	baseHyperDuration = baseHyperDuration or 0
+	if baseHyperDuration <= 0 then
+		return 0
+	end
+	local factor = Logic.HYPER_DURATION_MIN_FACTOR
+	if type(currentMass) == "number" and currentMass > 0 and type(extraMass) == "number" and extraMass > 0 then
+		local massFactor = ((currentMass + extraMass) / currentMass) ^ Logic.HYPER_MASS_EXP
+		factor = math.max(factor, massFactor * Logic.HYPER_DURATION_SAFETY)
+	end
+	return baseHyperDuration * factor
+end
+
 function Logic.computeInterstellarDuration(hyperDuration, arrivalDist, durationForDistance, originSurface, destSurface)
 	local raw
 	if durationForDistance then
 		raw = durationForDistance(arrivalDist)
 	end
-	local inSys = Logic.sanitizeDuration(raw, arrivalDist) * Logic.MANUAL_FACTOR
-	local t = Logic.LAUNCH_OVERHEAD + (hyperDuration or 0) + inSys
+	local inSys = Logic.sanitizeDuration(raw, arrivalDist) * Logic.INTERSTELLAR_MANUAL_FACTOR
+	local t = Logic.LAUNCH_OVERHEAD + Logic.HYPERSPACE_OVERHEAD + (hyperDuration or 0) + inSys
 	if originSurface then
 		t = t + Logic.SURFACE_OVERHEAD
 	end
