@@ -1,3 +1,12 @@
+<table>
+  <tr>
+    <td><img src="preview/image_2026-12-19_20-38-05.png" alt="Mod preview" width="100%"></td>
+    <td><img src="preview/image_2026-12-19_20-38-32.png" alt="Mod preview" width="100%"></td>
+    <td><img src="preview/image_2026-12-19_20-38-49.png" alt="Mod preview" width="100%"></td>
+    <td><img src="preview/image_2026-12-19_20-41-27.png" alt="Mod preview" width="100%"></td>
+  </tr>
+</table>
+
 # Daredevil Guild (Pioneer Mod)
 
 A standalone Lua mod for [Pioneer](https://pioneerspacesim.net/) adding **Daredevil Guild** timed speed-bet missions for pilots who fly strictly manual, no autopilot and no crew at the controls. Created for version 20260907.
