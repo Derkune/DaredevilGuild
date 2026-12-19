@@ -1,29 +1,15 @@
 # Daredevil Guild (Pioneer Mod)
 
-A standalone Lua mod for [Pioneer](https://pioneerspacesim.net/) adding **Daredevil Guild** timed speed-bet missions for pilots who fly strictly manual—no autopilot and no crew at the controls.
+A standalone Lua mod for [Pioneer](https://pioneerspacesim.net/) adding **Daredevil Guild** timed speed-bet missions for pilots who fly strictly manual, no autopilot and no crew at the controls.
 
-## What the Mod Does
-
-- **Bulletin Board bets**: Stations offer Daredevil Guild races against the clock with in-character anti-autopilot dialogue.
-- **Trip complexity tiers**:
-  - **Local sprint (`moon_system`)**: Same star system and same primary planet/moon system.
-  - **Race between planets (`interplanetary`)**: Different primary planets in the current star system.
-  - **Race between stars (`interstellar`)**: Nearby star systems; only offered when your ship has a hyperdrive installed and within safe single-jump range (`85%` of `maxHyperspaceRange`, capped at `30 ly`).
-- **Stakes & payouts**: Choose from five multipliers of the trip's base sum (`0.1x`, `0.5x`, `1x`, `2x`, `10x`). The chosen stake is deducted immediately on acceptance.
-  - **Win** (dock at the destination before the deadline with no cheating): pays **2x your stake** (your stake back plus equal profit).
-  - **Loss** (miss the deadline or break the rules): your stake is forfeited.
-- **No-autopilot enforcement**:
-  - Bets cannot be started while an autopilot module is installed.
-  - Installing an autopilot mid-run (including switching to a ship that comes with one) immediately fails the bet and forfeits the stake.
-  - Ordering a crew member to pilot/dock (`AIDockWith` / `AIKill`) or entering `CONTROL_AUTOPILOT` mid-run immediately fails the bet and forfeits the stake.
-- **Ship-aware deadlines**: Time limits are generated in tandem with the destination from your ship's thrust/mass/fuel (`Ship:GetDurationForDistance` with an empty-fuel fallback), launch/surface docking overhead, and—for interstellar runs—hyperspace exit geometry plus `mass^1.2` hyperspace duration scaling so carrying extra hydrogen fuel in cargo stays viable.
+This shit's vibecoded!!! Use, modify and distribute as you wish. 
 
 ## Repository Layout
 
 - `mod/` — Shippable Pioneer mod folder (`modules/DaredevilGuild/logic.lua`, `modules/DaredevilGuild/DaredevilGuild.lua`, `lang/module-daredevilguild/en.json`).
 - `test_mod/` — Dev-only Pioneer integration test mod (`modules/DaredevilGuildTests/Runner.lua`), inert unless launched with `AutoTest=daredevil`.
-- `tests/` — Tier 1 offline Lua 5.2 static and unit tests (`pytest` + `lupa.lua52`).
-- `scripts/run_integration.py` — Tier 2 automated in-engine test runner driving real `pioneer.exe`.
+- `tests/` — offline Lua 5.2 static and unit tests (`pytest` + `lupa.lua52`).
+- `scripts/run_integration.py` — automated in-engine test runner driving real `pioneer.exe`.
 - `scripts/package_mod.py` — Validates `mod/` and builds `dist/DaredevilGuild.zip`.
 - `pyproject.toml` — `uv`-managed Python environment for tests and packaging.
 
